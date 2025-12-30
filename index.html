@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aceros Tupac Amaru — Tienda Virtual</title>
+
+<style>
+:root{
+  --bg:#fff;
+  --text:#111827;
+  --muted:#6b7280;
+  --card:#ffffff;
+  --line:#e5e7eb;
+  --soft:#f9fafb;
+
+  --accent:#dc2626;        /* rojo */
+  --accent2:#ef4444;       /* rojo vivo */
+  --accentSoft:#fee2e2;    /* rojo suave */
+  --ok:#16a34a;
+
+  --shadow: 0 14px 40px rgba(17,24,39,.10);
+}
+
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
+body{
+  margin:0;
+  color:var(--text);
+  background:
+    radial-gradient(1000px 500px at 15% -10%, rgba(220,38,38,.18), transparent 60%),
+    radial-gradient(900px 450px at 95% 5%, rgba(239,68,68,.12), transparent 55%),
+    linear-gradient(180deg, #ffffff, #fff7f7 45%, #ffffff);
+}
+
+header{
+  position:sticky; top:0; z-index:20;
+  background:rgba(255,255,255,.78);
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid var(--line);
+}
+
+.wrap{max-width:1220px;margin:0 auto;padding:14px 16px}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+.brand{display:flex;gap:12px;align-items:center}
+.logo{
+  width:56px;height:56px;border-radius:14px;
+  border:1px solid var(--line);
+  background:var(--soft);
+  overflow:hidden;
+  box-shadow: 0 8px 20px rgba(220,38,38,.10);
+}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.h1{margin:0;font-size:18px;font-weight:1000;letter-spacing:.2px}
+.sub{margin:2px 0 0;color:var(--muted);font-size:12px}
+
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input,select,button,textarea{
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--text);
+  padding:10px 12px;
+  outline:none;
+}
+input::placeholder, textarea::placeholder{color:#9ca3af}
+input:focus,select:focus,textarea:focus{border-color:rgba(220,38,38,.45);box-shadow:0 0 0 4px rgba(220,38,38,.10)}
+
+button{cursor:pointer;font-weight:900}
+button.primary{
+  border:none;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  color:white;
+  box-shadow: 0 10px 24px rgba(220,38,38,.22);
+}
+button.primary:hover{filter:brightness(1.03)}
+button.ghost{
+  background:#fff;border:1px solid var(--line);
+}
+button.whats{
+  border:none;
+  background:linear-gradient(90deg,#16a34a,#22c55e);
+  color:#062010;
+  font-weight:1000;
+}
+
+main .grid{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:980px){main .grid{grid-template-columns:1fr}}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+  box-shadow:var(--shadow);
+}
+
+.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.badge{
+  font-size:12px;
+  color:#7c2d12;
+  border:1px solid rgba(220,38,38,.22);
+  padding:6px 10px;border-radius:999px;
+  background:rgba(220,38,38,.07);
+}
+.badge.gray{
+  color:#374151;border-color:var(--line);
+  background:var(--soft);
+}
+
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+@media(max-width:980px){.products{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.products{grid-template-columns:1fr}}
+
+.prod{
+  background:linear-gradient(180deg,#fff, #fff);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:12px;
+  display:flex;flex-direction:column;gap:10px;
+  transition:transform .08s ease, box-shadow .08s ease, border-color .08s ease;
+}
+.prod:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(17,24,39,.10);border-color:rgba(220,38,38,.20)}
+
+.thumb{
+  height:118px;border-radius:14px;overflow:hidden;
+  background: #fff;
+  border:1px solid var(--line);
+}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+.pname{font-weight:1000;font-size:14px;line-height:1.15}
+.pmuted{color:var(--muted);font-size:12px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.price{font-weight:1000;font-size:18px}
+.tag{
+  font-size:12px;color:#991b1b;border:1px solid rgba(220,38,38,.25);
+  padding:4px 10px;border-radius:999px;background:rgba(220,38,38,.07)
+}
+
+.cartItems{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow:auto;padding-right:6px;margin-top:10px}
+.cartItem{
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:linear-gradient(180deg,#fff, #fff);
+  padding:10px;
+}
+.qty{width:84px;text-align:center}
+hr{border:none;border-top:1px dashed #e5e7eb;margin:12px 0}
+
+.btnDanger{
+  border:1px solid rgba(239,68,68,.45);
+  background:rgba(239,68,68,.10);
+  color:#991b1b;
+  font-weight:1000;
+}
+
+.small{font-size:12px;color:var(--muted)}
+.note{
+  margin-top:10px;
+  border:1px solid rgba(220,38,38,.18);
+  background:rgba(220,38,38,.06);
+  padding:10px;border-radius:14px;color:#7c2d12;
+}
+
+.toast{
+  position:fixed;right:16px;bottom:16px;
+  background:#111827;color:#fff;
+  border-radius:14px;
+  padding:12px 14px;
+  box-shadow:0 18px 45px rgba(17,24,39,.25);
+  display:none;max-width:360px;
+}
+.toast.show{display:block}
+
+/* ====== LOADING OVERLAY ====== */
+.loadingOverlay{
+  position:fixed; inset:0; z-index:9999;
+  background:rgba(255,255,255,.72);
+  backdrop-filter: blur(10px);
+  display:none;
+  align-items:center; justify-content:center;
+}
+.loadingOverlay.show{ display:flex; }
+
+.loadingBox{
+  width:min(520px, 92vw);
+  border:1px solid rgba(220,38,38,.18);
+  background:rgba(255,255,255,.92);
+  border-radius:18px;
+  padding:18px 18px 16px;
+  box-shadow:0 18px 45px rgba(17,24,39,.18);
+  text-align:center;
+}
+
+.spinner{
+  width:42px; height:42px;
+  border-radius:999px;
+  border:4px solid rgba(220,38,38,.18);
+  border-top-color: rgba(220,38,38,1);
+  margin:0 auto 10px;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin{ to{ transform: rotate(360deg);} }
+
+.loadingTitle{ font-weight:1000; font-size:16px; color:#111827; }
+.loadingSub{ margin-top:4px; font-size:12px; color:#6b7280; }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap top">
+    <div class="brand">
+      <div class="logo">
+        <img src="logo.jpg" alt="Aceros Tupac Amaru" />
+      </div>
+      <div>
+        <h1 class="h1">Aceros Tupac Amaru</h1>
+        <div class="sub">Catálogo de productos · Pedidos por WhatsApp</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input id="q" type="search" placeholder="Buscar (código o nombre)…" />
+      <select id="cat"></select>
+      <button class="ghost" id="btnClear">Limpiar</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="card">
+      <div class="meta">
+        <span class="badge gray" id="countBadge">0 productos</span>
+        <span class="badge">WhatsApp: 977 399 330</span>
+        <span class="badge gray">Imágenes: .webp → .jpg</span>
+      </div>
+
+      <div class="note">
+        Precios referenciales (según tu lista). La confirmación final se realiza por WhatsApp.
+      </div>
+
+      <div class="products" id="products"></div>
+    </section>
+
+    <aside class="card">
+      <div class="row">
+        <div>
+          <div style="font-weight:1000">Carrito</div>
+          <div class="small">Arma tu pedido y envíalo por WhatsApp.</div>
+        </div>
+        <button class="ghost" id="btnEmpty">Vaciar</button>
+      </div>
+
+      <div class="cartItems" id="cartItems"></div>
+
+      <hr/>
+      <div class="row">
+        <div class="small">Total</div>
+        <div class="price" id="total">S/ 0.00</div>
+      </div>
+
+      <hr/>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <input id="cliente" placeholder="Tu nombre / empresa" />
+        <input id="ruc" placeholder="RUC/DNI (opcional)" />
+        <textarea id="obs" rows="3" placeholder="Observación (entrega, dirección, etc.)"></textarea>
+        <button class="whats" id="btnWhats" disabled>Enviar pedido por WhatsApp</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<!-- LOADING OVERLAY -->
+<div id="loadingOverlay" class="loadingOverlay show">
+  <div class="loadingBox">
+    <div class="spinner"></div>
+    <div class="loadingTitle">Cargando productos…</div>
+    <div class="loadingSub">Espere un momento, estamos leyendo el Excel.</div>
+  </div>
+</div>
+
+<script>
+/* ========= CONFIG ========= */
+const WHATSAPP_NUMBER = "51977399330"; // wa.me + código país (+51)
+
+/* ========= FORMATO MONEDA ========= */
+const MONEY = new Intl.NumberFormat("es-PE", { style:"currency", currency:"PEN" });
+
+/* ========= FALLBACK SVG ========= */
+const FALLBACK_SVG = "data:image/svg+xml;base64," + btoa(
+  `<svg xmlns='http://www.w3.org/2000/svg' width='800' height='480'>
+     <rect width='100%' height='100%' fill='#fff1f2'/>
+     <text x='50%' y='50%' fill='#991b1b' font-family='Arial' font-size='26' text-anchor='middle'>Sin imagen</text>
+   </svg>`
+);
+
+/* ========= LOADING HELPERS ========= */
+function showLoading(msg){
+  const o = document.getElementById("loadingOverlay");
+  if(!o) return;
+  o.classList.add("show");
+  if(msg){
+    const sub = o.querySelector(".loadingSub");
+    if(sub) sub.textContent = msg;
+  }
+}
+function hideLoading(){
+  const o = document.getElementById("loadingOverlay");
+  if(!o) return;
+  o.classList.remove("show");
+}
+
+/* ========= IMÁGENES LOCALES (WEBP -> JPG) ========= */
+const IMG_KEYS = {
+  tubo_cuadrado:         { webp:"img/tubo_cuadrado.webp",         jpg:"img/tubo_cuadrado.jpg" },
+  tubo_cuadrado_galv:    { webp:"img/tubo_cuadrado_galv.webp",    jpg:"img/tubo_cuadrado_galv.jpg" },
+  tubo_redondo:          { webp:"img/tubo_redondo.webp",          jpg:"img/tubo_redondo.jpg" },
+  tubo_redondo_galv:     { webp:"img/tubo_redondo_galv.webp",     jpg:"img/tubo_redondo_galv.jpg" },
+  tubo_rectangular:      { webp:"img/tubo_rectangular.webp",      jpg:"img/tubo_rectangular.jpg" },
+  tubo_rectangular_galv: { webp:"img/tubo_rectangular_galv.webp", jpg:"img/tubo_rectangular_galv.jpg" },
+  // Si no hay match, mostramos una genérica (evitas 404 si no existe default.jpg)
+  default:               { webp:"img/tubo_cuadrado.webp",          jpg:"img/tubo_cuadrado.jpg" }
+};
+
+function pickImg(key){
+  const k = IMG_KEYS[key] ? key : "default";
+  return IMG_KEYS[k];
+}
+
+/* ========= NORMALIZACIÓN TEXTO ========= */
+function normText(s){
+  return (s ?? "")
+    .toString()
+    .toUpperCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")  // quita tildes
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/* ========= DETECCIÓN AUTOMÁTICA DE IMAGEN POR PRODUCTO =========
+   - "GALV" / "GALVANIZ" => galvanizado
+   - Si es LAC/LAF/NEGRO o no dice nada => NO galvanizado
+*/
+function detectImgKey(p){
+  const name = normText(p?.nombre || "");
+  const hasGalv = name.includes("GALV") || name.includes("GALVANIZ");
+
+  const isCuadrado = name.includes("CUADRADO");
+  const isRect = name.includes("RECTANG");     // RECTANGULAR
+  const isRed = name.includes("REDONDO");
+
+  if (isCuadrado && hasGalv) return "tubo_cuadrado_galv";
+  if (isCuadrado) return "tubo_cuadrado";
+
+  if (isRect && hasGalv) return "tubo_rectangular_galv";
+  if (isRect) return "tubo_rectangular";
+
+  if (isRed && hasGalv) return "tubo_redondo_galv";
+  if (isRed) return "tubo_redondo";
+
+  return "default";
+}
+
+/* ========= PRODUCTOS (TU EXCEL) ========= */
+let PRODUCTS = [];
+
+async function loadProducts(){
+  showLoading("Espere un momento, estamos leyendo el Excel…");
+
+  try{
+    const r = await fetch("/productos.json", { cache: "no-store" });
+    const data = await r.json();
+
+    if (data && data.error) {
+      alert("Error leyendo Excel: " + data.error + "\n\nColumnas detectadas:\n" + (data.columnas_detectadas || []).join(", "));
+      return;
+    }
+
+    // Enriquecemos: imgKey automático según nombre
+    PRODUCTS = (Array.isArray(data) ? data : []).map(p => ({
+      ...p,
+      imgKey: detectImgKey(p)
+    }));
+
+    buildCategories();
+    renderProducts();
+    renderCart();
+  } catch(err){
+    console.error(err);
+    alert("No se pudo cargar productos. Verifica que server.py esté corriendo y que /productos.json responda.");
+  } finally {
+    hideLoading();
+  }
+}
+
+/* ========= ESTADO / UI ========= */
+const state = { q:"", cat:"TODOS", cart:new Map() };
+
+const el = {
+  q: document.getElementById("q"),
+  cat: document.getElementById("cat"),
+  products: document.getElementById("products"),
+  countBadge: document.getElementById("countBadge"),
+  cartItems: document.getElementById("cartItems"),
+  total: document.getElementById("total"),
+  toast: document.getElementById("toast"),
+  cliente: document.getElementById("cliente"),
+  ruc: document.getElementById("ruc"),
+  obs: document.getElementById("obs"),
+  btnWhats: document.getElementById("btnWhats"),
+  btnEmpty: document.getElementById("btnEmpty"),
+  btnClear: document.getElementById("btnClear"),
+};
+
+function safeText(x){ return (x ?? "").toString().trim(); }
+function money(x){ const n = Number(x); return isFinite(n) ? MONEY.format(n) : "S/ 0.00"; }
+
+function showToast(msg){
+  el.toast.textContent = msg;
+  el.toast.classList.add("show");
+  setTimeout(()=>el.toast.classList.remove("show"), 2200);
+}
+
+/* ========= CATEGORÍAS ========= */
+function buildCategories(){
+  const cats = new Set(["TODOS"]);
+  for(const p of PRODUCTS){
+    cats.add(safeText(p.familia || "OTROS") || "OTROS");
+  }
+  el.cat.innerHTML = "";
+  [...cats].sort((a,b)=>a.localeCompare(b,"es")).forEach(c=>{
+    const opt = document.createElement("option");
+    opt.value = c; opt.textContent = c;
+    el.cat.appendChild(opt);
+  });
+  el.cat.value = state.cat;
+}
+
+/* ========= FILTRO ========= */
+function matches(p){
+  const q = state.q.toUpperCase();
+  const catOk = state.cat==="TODOS" || safeText(p.familia)===state.cat;
+  if(!catOk) return false;
+  if(!q) return true;
+  const hay = (safeText(p.nombre)+" "+safeText(p.codigo)+" "+safeText(p.familia)+" "+safeText(p.unidad)).toUpperCase();
+  return hay.includes(q);
+}
+
+/* ========= RENDER PRODUCTOS ========= */
+function renderProducts(){
+  const list = PRODUCTS.filter(matches);
+  el.countBadge.textContent = `${list.length} productos`;
+  el.products.innerHTML = "";
+
+  for(const p of list){
+    const img = pickImg(p.imgKey || "default");
+
+    const card = document.createElement("div");
+    card.className = "prod";
+    card.innerHTML = `
+      <div class="thumb">
+        <!-- WEBP -> JPG -> SVG -->
+        <img
+          src="${img.webp}"
+          data-fallback="${img.jpg}"
+          alt="Imagen producto"
+          loading="lazy"
+          onerror="if(this.dataset.step!=='1'){this.dataset.step='1'; this.src=this.dataset.fallback || '${FALLBACK_SVG}';} else {this.onerror=null; this.src='${FALLBACK_SVG}';}"
+        />
+      </div>
+
+      <div class="pname">${safeText(p.nombre) || "SIN NOMBRE"}</div>
+      <div class="pmuted">
+        Código: <b>${safeText(p.codigo)}</b> · Familia: <b>${safeText(p.familia)}</b> · Und: <b>${safeText(p.unidad)}</b>
+      </div>
+
+      <div class="row">
+        <div class="price">${money(p.precio)}</div>
+        <div class="small">${(p.stock===null || p.stock===undefined) ? "" : ("Stock: " + Number(p.stock).toFixed(2))}</div>
+      </div>
+
+      <div class="row">
+        <button class="primary" data-add="${safeText(p.codigo)}">Agregar</button>
+        <span class="tag">rojo / blanco</span>
+      </div>
+    `;
+    el.products.appendChild(card);
+  }
+}
+
+/* ========= CARRITO ========= */
+function addToCart(code){
+  const p = PRODUCTS.find(x => safeText(x.codigo)===safeText(code));
+  if(!p) return;
+
+  const key = safeText(p.codigo);
+  const existing = state.cart.get(key);
+  if(existing) existing.qty += 1;
+  else state.cart.set(key, { ...p, qty: 1 });
+
+  renderCart();
+  showToast("Agregado al carrito");
+}
+
+function renderCart(){
+  el.cartItems.innerHTML = "";
+  let total = 0;
+
+  for(const [code,item] of state.cart.entries()){
+    const price = Number(item.precio);
+    const line = isFinite(price) ? price * item.qty : 0;
+    total += line;
+
+    const div = document.createElement("div");
+    div.className = "cartItem";
+    div.innerHTML = `
+      <div class="row">
+        <div style="max-width:72%">
+          <div style="font-weight:1000">${safeText(item.nombre)}</div>
+          <div class="small">Código: <b>${safeText(code)}</b> · ${safeText(item.unidad)} · ${safeText(item.familia)}</div>
+        </div>
+        <button class="btnDanger" data-del="${safeText(code)}">Quitar</button>
+      </div>
+
+      <div class="row" style="margin-top:8px">
+        <div class="small">Cantidad</div>
+        <input class="qty" type="number" min="1" step="1" value="${item.qty}" data-qty="${safeText(code)}"/>
+        <div class="small">Subtotal</div>
+        <div style="font-weight:1000">${money(line)}</div>
+      </div>
+    `;
+    el.cartItems.appendChild(div);
+  }
+
+  el.total.textContent = money(total);
+  el.btnWhats.disabled = state.cart.size === 0;
+}
+
+function buildWhatsMessage(){
+  const cliente = safeText(el.cliente.value);
+  const ruc = safeText(el.ruc.value);
+  const obs = safeText(el.obs.value);
+
+  let msg = `🧾 *Pedido — Aceros Tupac Amaru*%0A`;
+  if(cliente) msg += `👤 Cliente: *${encodeURIComponent(cliente)}*%0A`;
+  if(ruc) msg += `🪪 RUC/DNI: *${encodeURIComponent(ruc)}*%0A`;
+  msg += `%0A*Detalle:*%0A`;
+
+  let total = 0;
+  for(const item of state.cart.values()){
+    const price = Number(item.precio);
+    const line = isFinite(price) ? price * item.qty : 0;
+    total += line;
+
+    msg += `• ${encodeURIComponent(safeText(item.nombre))}%0A  Código: ${encodeURIComponent(safeText(item.codigo))} | Cant: *${item.qty}* | Und: ${encodeURIComponent(safeText(item.unidad))} | P.U.: ${encodeURIComponent(money(price))}%0A`;
+  }
+
+  msg += `%0A💰 Total: *${encodeURIComponent(money(total))}*%0A`;
+  if(obs) msg += `%0A📝 Observación: ${encodeURIComponent(obs)}%0A`;
+  msg += `%0A✅ *Por favor confirmar disponibilidad y entrega.*`;
+
+  return msg;
+}
+
+/* ========= INIT ========= */
+(function init(){
+  // listeners
+  el.q.addEventListener("input", ()=>{
+    state.q = el.q.value.trim();
+    renderProducts();
+  });
+
+  el.cat.addEventListener("change", ()=>{
+    state.cat = el.cat.value;
+    renderProducts();
+  });
+
+  el.btnClear.addEventListener("click", ()=>{
+    el.q.value = "";
+    state.q = "";
+    el.cat.value = "TODOS";
+    state.cat = "TODOS";
+    renderProducts();
+  });
+
+  document.addEventListener("click", (e)=>{
+    const add = e.target?.getAttribute?.("data-add");
+    const del = e.target?.getAttribute?.("data-del");
+    if(add) addToCart(add);
+    if(del){
+      state.cart.delete(safeText(del));
+      renderCart();
+    }
+  });
+
+  document.addEventListener("input",(e)=>{
+    const code = e.target?.getAttribute?.("data-qty");
+    if(!code) return;
+    const item = state.cart.get(safeText(code));
+    if(!item) return;
+    const v = Math.max(1, parseInt(e.target.value || "1", 10));
+    item.qty = v;
+    renderCart();
+  });
+
+  el.btnEmpty.addEventListener("click", ()=>{
+    state.cart.clear();
+    renderCart();
+    showToast("Carrito vacío");
+  });
+
+  el.btnWhats.addEventListener("click", ()=>{
+    if(state.cart.size===0) return;
+    const msg = buildWhatsMessage();
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+  });
+
+  // carga real desde Excel vía server.py
+  loadProducts();
+})();
+</script>
+
+</body>
+</html>
